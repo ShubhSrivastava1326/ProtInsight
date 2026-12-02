@@ -1,0 +1,259 @@
+/* ===================================================================
+   ProtInsight - style.css  (Step 2: home page + results page)
+   CSS decides how things LOOK. HTML says what exists, JavaScript says what happens.
+   =================================================================== */
+
+/* ---------- 1. Design tokens: change the whole palette HERE, in one place ---------- */
+:root {
+  --red:       #c8102e;   /* main brand red: title, buttons, focus rings */
+  --red-dark:  #9b0d24;   /* hover states, headings */
+  --red-soft:  #fdecef;   /* very light red: card backgrounds, borders */
+  --ink:       #22181a;   /* main text */
+  --muted:     #6f6366;   /* secondary text */
+  --line:      #ebdadd;   /* thin borders */
+  --bg:        #ffffff;   /* page background */
+  --radius:    24px;      /* how round the big input card is */
+  --font: Cambria, "Times New Roman", serif;
+  --mono: Consolas, "Courier New", monospace;
+}
+
+/* ---------- 2. Base rules ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }       /* the HTML `hidden` attribute must always win */
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+/* ---------- 3. Home page ---------- */
+.home { max-width: 880px; margin: 0 auto; padding: 56px 20px 40px; }
+
+.hero { text-align: center; margin-bottom: 28px; }
+.brand {
+  margin: 0;
+  font-size: clamp(2.6rem, 8vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--red);
+}
+.tagline { margin: 8px 0 0; color: var(--muted); font-size: 1.05rem; }
+
+.search-card {
+  background: var(--bg);
+  border: 2px solid var(--red-soft);
+  border-radius: var(--radius);
+  padding: 24px 26px 20px;
+  box-shadow: 0 10px 30px rgba(200, 16, 46, 0.08);
+}
+.search-card label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.search-card label:first-of-type { margin-top: 0; }
+
+.search-card textarea,
+.search-card input {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.search-card textarea { resize: vertical; font-family: var(--mono); letter-spacing: 0.04em; }
+.search-card textarea:focus,
+.search-card input:focus { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
+
+.form-error { min-height: 1.4em; margin: 10px 2px 0; color: var(--red-dark); font-size: 0.9rem; }
+
+.actions { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+
+.primary-btn {
+  padding: 11px 32px;
+  border: none;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+.primary-btn:hover:not(:disabled) { background: var(--red-dark); }
+.primary-btn:active:not(:disabled) { transform: scale(0.97); }
+.primary-btn:disabled { opacity: 0.55; cursor: wait; }
+
+.link-btn {
+  padding: 6px 2px;
+  border: none;
+  background: none;
+  color: var(--red);
+  font: inherit;
+  cursor: pointer;
+}
+.link-btn:hover { text-decoration: underline; }
+.link-btn.small { font-size: 0.85rem; padding: 2px 4px; }
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 36px;
+}
+.info-card { padding: 18px 20px; border-radius: 18px; background: var(--red-soft); }
+.info-card h2 { margin: 0 0 8px; font-size: 1rem; color: var(--red-dark); }
+.info-card p, .info-card li { margin: 0; font-size: 0.92rem; }
+.info-card ol, .info-card ul { margin: 0; padding-left: 18px; }
+
+.note { margin-top: 22px; text-align: center; color: var(--muted); font-size: 0.82rem; }
+
+/* ---------- 4. Results page: header ---------- */
+.results { max-width: 1180px; margin: 0 auto; padding: 18px 20px 60px; }
+
+.result-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;   /* back button | sequence (takes the middle) | name */
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.seq-strip {
+  overflow-x: auto;                       /* long sequences scroll sideways instead of breaking the layout */
+  white-space: nowrap;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--red-soft);
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+}
+.demo-label {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.banner {
+  margin: 0 0 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--red);
+  border-radius: 12px;
+  background: var(--red-soft);
+  color: var(--red-dark);
+  font-size: 0.88rem;
+}
+
+/* ---------- 5. Results page: legend + graph ---------- */
+.graph-layout { display: grid; grid-template-columns: 240px 1fr; gap: 16px; }
+
+.legend {
+  align-self: start;                      /* do not stretch to the graph's height */
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+}
+.legend h2 { margin: 0 0 6px; font-size: 1rem; color: var(--red-dark); }
+.legend-item { display: flex; gap: 10px; margin: 12px 0; }
+.legend-item small { color: var(--muted); line-height: 1.3; }
+.dot { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; }
+
+.graph-box { border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; }
+.graph-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.plot-graph { width: 100%; height: 640px; }
+
+/* ---------- 6. Results page: info panels, tables, map ---------- */
+.panel { margin-top: 28px; }
+.panel > h2, .map-bar h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--red-dark); }
+
+.subpanel {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+}
+.subpanel h3 { margin: 0 0 10px; font-size: 1rem; color: var(--red); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { padding: 12px 14px; border-radius: 14px; background: var(--red-soft); }
+.stat .value { font-size: 1.5rem; font-weight: 700; color: var(--red-dark); }
+.stat .label { font-size: 0.8rem; color: var(--muted); }
+
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.data-table th {
+  padding: 6px 10px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 2px solid var(--red-soft);
+}
+.data-table td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.chip {
+  display: inline-block;
+  margin: 2px;
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--line);     /* the coloured left edge is set inline from config.js */
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--red); color: var(--red); }
+
+.similar-list { margin: 0 0 8px; padding-left: 20px; }
+.similar-list a { color: var(--red); }
+
+.small-note { margin: 8px 0 0; color: var(--muted); font-size: 0.83rem; }
+.definitions { margin-top: 14px; font-size: 0.88rem; }
+.definitions summary { cursor: pointer; color: var(--red); }
+code { font-family: var(--mono); font-size: 0.85em; background: var(--red-soft); padding: 1px 5px; border-radius: 6px; }
+
+.map-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.segmented { display: inline-flex; border: 1.5px solid var(--red); border-radius: 999px; overflow: hidden; }
+.segmented button {
+  padding: 7px 18px;
+  border: none;
+  background: #fff;
+  color: var(--red);
+  font: inherit;
+  cursor: pointer;
+}
+.segmented button[aria-pressed="true"] { background: var(--red); color: #fff; }  /* style by the attribute JS sets */
+.plot-map { width: 100%; max-width: 760px; height: 700px; margin: 0 auto; }
+
+/* ---------- 7. Small screens ---------- */
+@media (max-width: 800px) {
+  .graph-layout { grid-template-columns: 1fr; }
+  .result-header { grid-template-columns: 1fr; }
+  .demo-label { text-align: left; max-width: none; }
+  .plot-graph { height: 480px; }
+  .plot-map { height: 480px; }
+}

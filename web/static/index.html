@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProtInsight</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+  <!-- ================= VIEW 1: HOME (the input page) ================= -->
+  <div id="home">
+    <main class="home">
+
+      <header class="hero">
+        <h1 class="brand">ProtInsight</h1>
+        <p class="tagline">Graph-based AI-assisted Protein Structural Reasoning System for Binding Region and Mutation Analysis</p>
+      </header>
+
+      <form id="analyze-form" class="search-card" novalidate>
+        <input id="sequence" spellcheck="false" placeholder="Enter Amino Acid sequence (20-500 residues), e.g. MSASDFEERV...">
+        <br><br>
+        <input id="demo-name" type="text" maxlength="60" placeholder="Enter name e.g. Test protein 1">
+        <p id="form-error" class="form-error" role="alert"></p>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn" class="primary-btn">Analyse</button>
+          <button type="button" id="example-btn" class="link-btn">Try an example</button>
+        </div>
+      </form>
+
+      <section class="info" aria-label="About ProtInsight">
+        <article class="info-card">
+          <h2>Model</h2>
+          <p>ESM-2 (150M parameters, Meta AI), a pretrained protein language model, predicts which
+             residues touch in the folded protein and how plausible a mutation is.</p>
+        </article>
+        <article class="info-card">
+          <h2>Pipeline</h2>
+          <ol>
+            <li>Sequence in</li>
+            <li>Contact probabilities (ESM-2)</li>
+            <li>Residue graph</li>
+            <li>Graph analysis</li>
+            <li>Mutation comparison</li>
+          </ol>
+        </article>
+        <article class="info-card">
+          <h2>What you get</h2>
+          <ul>
+            <li>Contact map and residue graph</li>
+            <li>Colour-coded important sites</li>
+            <li>Binding-region ranking</li>
+            <li>Mutation impact signals</li>
+            <li>Similar proteins</li>
+          </ul>
+        </article>
+      </section>
+
+      <p class="note">Results are computational predictions, not experimental structures.</p>
+    </main>
+  </div>
+
+  <!-- ================= VIEW 2: RESULTS (hidden until an analysis finishes) ================= -->
+  <div id="results" class="results" hidden>
+
+    <!-- top bar: back button | sequence (centre) | demo name (right corner) -->
+    <header class="result-header">
+      <button type="button" id="back-btn" class="link-btn">&larr; New protein</button>
+      <div id="seq-strip" class="seq-strip" title="Amino-acid sequence"></div>
+      <div id="demo-label" class="demo-label"></div>
+    </header>
+
+    <p id="stub-banner" class="banner" hidden>
+      <strong>Demo mode:</strong> the contact probabilities are simulated and the real ESM-2 model is not connected yet.
+      Everything downstream (graph, measures, tables) is computed for real from those simulated contacts, so the numbers
+      show how the page works, not what this protein looks like.
+    </p>
+
+    <!-- legend (left) + graph (right) -->
+    <div class="graph-layout">
+      <aside id="legend" class="legend"></aside>
+      <div class="graph-box">
+        <div class="graph-bar">
+          <span>Scroll to zoom &middot; drag to pan &middot; letters appear when you zoom in</span>
+          <button type="button" id="reset-view-btn" class="link-btn small">Reset view</button>
+        </div>
+        <div id="graph" class="plot-graph"></div>
+      </div>
+    </div>
+
+    <!-- analysis and info (filled by tables.js) -->
+    <section class="panel">
+      <h2>Analysis and info</h2>
+      <div id="info-panel"></div>
+    </section>
+
+    <!-- contact map with a continuous / binary toggle -->
+    <section class="panel">
+      <div class="map-bar">
+        <h2>Contact map</h2>
+        <div id="map-toggle" class="segmented" role="group" aria-label="Contact map view">
+          <button type="button" data-mode="continuous" aria-pressed="true">Continuous</button>
+          <button type="button" data-mode="binary" aria-pressed="false">Binary</button>
+        </div>
+      </div>
+      <p id="map-note" class="small-note"></p>
+      <div id="contact-map" class="plot-map"></div>
+    </section>
+
+  </div>
+
+  <!-- Plotly (a classic script) must load BEFORE our own module script -->
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
